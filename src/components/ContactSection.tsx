@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, Send, Loader2 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const contactLinks = [
   { icon: Github, label: "GitHub", value: "AyushSin-gh", href: "https://github.com/AyushSin-gh" },
@@ -23,15 +24,20 @@ const ContactSection = () => {
       return;
     }
     setSending(true);
-
-    const mailtoLink = `mailto:11ayush07@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(form.name)}&body=${encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    )}`;
-    window.open(mailtoLink, "_blank");
-
-    toast({ title: "Email client opened!", description: "Send the pre-filled email to get in touch." });
-    setForm({ name: "", email: "", message: "" });
-    setSending(false);
+    try {
+      const { error } = await supabase.from("contact_messages").insert({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        message: form.message.trim(),
+      });
+      if (error) throw error;
+      toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      toast({ title: "Failed to send message", description: "Please try again or email me directly.", variant: "destructive" });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -46,7 +52,6 @@ const ContactSection = () => {
         <p className="section-subtitle">Let's work together</p>
 
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-          {/* Contact Links */}
           <div className="space-y-4">
             {contactLinks.map(({ icon: Icon, label, value, href }) => (
               <a
@@ -67,7 +72,6 @@ const ContactSection = () => {
             ))}
           </div>
 
-          {/* Contact Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <input
               type="text"
@@ -98,12 +102,12 @@ const ContactSection = () => {
               disabled={sending}
               className="w-full px-6 py-3 rounded-xl bg-gradient-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <Send size={16} /> Send Message
+              {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+              {sending ? "Sending..." : "Send Message"}
             </button>
           </form>
         </div>
 
-        {/* Footer */}
         <div className="mt-20 text-center text-xs text-muted-foreground border-t border-border pt-8">
           <p>Designed & Built by <span className="text-primary">Ayush Singh</span></p>
           <p className="mt-1">© {new Date().getFullYear()} All rights reserved.</p>
