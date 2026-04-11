@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Github, Linkedin, Mail, Phone, Send, Loader2 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import emailjs from "@emailjs/browser";
 
 const contactLinks = [
   { icon: Github, label: "GitHub", value: "AyushSin-gh", href: "https://github.com/AyushSin-gh" },
@@ -25,12 +25,17 @@ const ContactSection = () => {
     }
     setSending(true);
     try {
-      const { error } = await supabase.from("contact_messages").insert({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        message: form.message.trim(),
-      });
-      if (error) throw error;
+      await emailjs.send(
+        "service_cbnmz3n",
+        "template_jenhpz4",
+        {
+          from_name: form.name.trim(),
+          from_email: form.email.trim(),
+          message: form.message.trim(),
+          to_email: "11ayush07@gmail.com",
+        },
+        "zRf0G6-R08LxYETr1"
+      );
       toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
       setForm({ name: "", email: "", message: "" });
     } catch {
