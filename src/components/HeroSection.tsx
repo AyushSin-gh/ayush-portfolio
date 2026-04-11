@@ -93,7 +93,8 @@ const HeroSection = () => {
             Get In Touch
           </a>
           <a
-            href="#"
+            href="/Ayush_Singh_Resume.pdf"
+            download="Ayush_Singh_Resume.pdf"
             className="px-6 py-3 rounded-lg border border-border text-foreground font-semibold hover:border-primary hover:text-primary transition-colors flex items-center gap-2"
           >
             <Download size={16} /> Resume
