@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, Download } from "lucide-react";
 
 const titles = [
-  "Android Developer",
-  "Java Developer",
-  "ML Enthusiast",
-  "Building Scalable Applications",
+  "Data Engineer",
+  "Machine Learning Engineer",
+  "Time-Series Forecasting",
+  "Data Scientist",
 ];
 
 const HeroSection = () => {
@@ -57,7 +57,7 @@ const HeroSection = () => {
         </div>
 
         <p className="mt-6 text-muted-foreground max-w-xl mx-auto text-sm md:text-base animate-fade-in" style={{ animationDelay: "0.3s" }}>
-          Computer Science Engineering Student specializing in AI/ML with a passion for building scalable, real-world applications.
+          Data Engineer at LTM on the Microsoft Bing Analytics team. I build time-series forecasting models and data workflows with Python, PySpark and Microsoft Fabric.
         </p>
 
         <div className="flex items-center justify-center gap-4 mt-8 animate-fade-in" style={{ animationDelay: "0.5s" }}>

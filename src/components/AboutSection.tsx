@@ -1,11 +1,11 @@
-import { Code2, Smartphone, Brain, GraduationCap } from "lucide-react";
+import { Database, TrendingUp, Brain, GraduationCap } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const highlights = [
-  { icon: Code2, label: "Java Developer" },
-  { icon: Smartphone, label: "Android Dev" },
-  { icon: Brain, label: "ML Enthusiast" },
-  { icon: GraduationCap, label: "CGPA: 8.4" },
+  { icon: Database, label: "Data Engineer" },
+  { icon: TrendingUp, label: "Forecasting" },
+  { icon: Brain, label: "ML Engineer" },
+  { icon: GraduationCap, label: "CGPA: 8.61" },
 ];
 
 const AboutSection = () => {
@@ -20,15 +20,14 @@ const AboutSection = () => {
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p>
-              I'm a <span className="text-foreground font-medium">Computer Science Engineering</span> student
-              specializing in Artificial Intelligence and Machine Learning with a CGPA of 8.4.
-              I'm passionate about building scalable applications and solving real-world problems
-              using Java, Android, and Machine Learning.
+              I'm a <span className="text-foreground font-medium">Data Engineer</span> at LTM, working on the
+              Microsoft Bing Analytics project. I hold a B.E. in Computer Science and Engineering (AI/ML)
+              from R.N.S. Institute of Technology with a CGPA of 8.61.
             </p>
             <p>
-              I have hands-on experience in developing Android applications, sentiment analysis systems,
-              and full-stack projects. Currently working as a trainee in the Android domain,
-              continuously improving my development and problem-solving skills.
+              Day to day, I build and evaluate time-series forecasting models (Prophet, MSTL, ARIMA and Theta),
+              clean and transform data with Python and PySpark, and share results through Microsoft Fabric
+              workflows, Power BI dashboards and Excel reports.
             </p>
           </div>
 

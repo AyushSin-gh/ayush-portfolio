@@ -1,6 +1,6 @@
 # 🌐 Personal Portfolio - Ayush Singh
 
-A modern, responsive personal portfolio website showcasing my projects, skills, and experience as a **Java & Android Developer** and **Machine Learning Enthusiast**.
+A modern, responsive personal portfolio website showcasing my projects, skills, and experience as a **Data Engineer** and **Machine Learning Engineer**.
 
 ---
 
@@ -17,15 +17,13 @@ A modern, responsive personal portfolio website showcasing my projects, skills, 
 
 ## 🧑‍💻 About Me
 
-I am **Ayush Singh**, a Computer Science Engineering student specializing in **Artificial Intelligence & Machine Learning** with a CGPA of 8.4.
+I am **Ayush Singh**, a Data Engineer at **LTM** on the **Microsoft Bing Analytics** project, with a B.E. in Computer Science and Engineering (AI/ML) and a CGPA of 8.61.
 
-I am passionate about building scalable applications using:
+I work with:
 
-* Java & Android
-* Web Technologies
-* Machine Learning
-
-Currently, I am working as a **Trainee in Android Development**, focusing on real-world app development and problem-solving.
+* Time-series forecasting (Prophet, MSTL, ARIMA, Theta)
+* Python, PySpark and Microsoft Fabric
+* Power BI and Excel reporting
 
 ---
 

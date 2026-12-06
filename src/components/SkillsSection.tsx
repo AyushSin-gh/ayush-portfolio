@@ -1,19 +1,18 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const skillCategories = [
-  { title: "Programming", skills: ["Java", "Python"] },
-  { title: "Mobile Development", skills: ["Android Development"] },
-  { title: "Web Development", skills: ["HTML", "CSS", "JavaScript", "React"] },
-  { title: "Database", skills: ["SQL", "DBMS"] },
-  { title: "Machine Learning", skills: ["Scikit-learn", "NLP Basics"] },
-  { title: "Tools & Platforms", skills: ["Git", "GitHub", "Streamlit"] },
+  { title: "Programming", skills: ["Python", "SQL", "C++"] },
+  { title: "Machine Learning", skills: ["Time-Series Forecasting", "Prophet", "MSTL", "ARIMA", "Theta", "Scikit-learn", "Logistic Regression", "NLP", "TF-IDF"] },
+  { title: "Data Engineering", skills: ["Microsoft Fabric", "Notebooks", "Data Pipelines", "Lakehouse", "PySpark", "Pandas", "NumPy"] },
+  { title: "Analytics & BI", skills: ["Power BI", "Advanced Excel", "Exploratory Data Analysis", "Data Cleaning", "Data Visualization"] },
+  { title: "Databases & Tools", skills: ["MySQL", "SQLite", "Streamlit", "Git", "GitHub"] },
 ];
 
 const stats = [
-  { value: "3+", label: "Projects Completed" },
-  { value: "10+", label: "Technologies Known" },
-  { value: "8.4", label: "CGPA" },
-  { value: "Multiple", label: "Hackathons" },
+  { value: "4", label: "Forecasting Models Used" },
+  { value: "250+", label: "DSA Problems Solved" },
+  { value: "8.61", label: "CGPA" },
+  { value: "5★", label: "C++ on HackerRank" },
 ];
 
 const SkillsSection = () => {
